@@ -1,0 +1,44 @@
+name: Sync Drive to GitHub
+
+
+on:
+
+  schedule:
+
+    - cron: "0 */6 * * *"   # cada 6 horas
+
+  workflow_dispatch:          # también manual desde la UI
+
+
+permissions:
+
+  contents: write
+
+
+jobs:
+
+  sync:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - uses: actions/checkout@v4
+
+
+      - uses: sderosiaux/google-drive-to-github-sync@main
+
+        with:
+
+          google_credentials: ${{ secrets.ee6e2a81ecb0f444d3baf9c200b0fc753e7a76b7 }}
+
+          config: |
+
+            sync:
+
+              - drive_folder_id: "1O4eiEfXNt5V61Z6kW40MFBYg9Ein_MmL"
+
+                github_folder: "docs/mi-carpeta"
+
+
+
